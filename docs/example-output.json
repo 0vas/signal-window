@@ -1,0 +1,92 @@
+{
+  "report": {
+    "valid": 240,
+    "errors": 17,
+    "rejected": [
+      13,
+      204
+    ],
+    "threshold": 10,
+    "minimum": 10,
+    "rows": [
+      {
+        "minute": "2026-12-13T09:12",
+        "service": "checkout",
+        "count": 30,
+        "failures": 9,
+        "rate": 30,
+        "p95": 1001,
+        "state": "Alert"
+      },
+      {
+        "minute": "2026-12-13T09:11",
+        "service": "checkout",
+        "count": 30,
+        "failures": 5,
+        "rate": 16.666666666666668,
+        "p95": 829,
+        "state": "Alert"
+      },
+      {
+        "minute": "2026-12-13T09:10",
+        "service": "catalog",
+        "count": 30,
+        "failures": 1,
+        "rate": 3.3333333333333335,
+        "p95": 169,
+        "state": "Below limit"
+      },
+      {
+        "minute": "2026-12-13T09:12",
+        "service": "catalog",
+        "count": 30,
+        "failures": 1,
+        "rate": 3.3333333333333335,
+        "p95": 171,
+        "state": "Below limit"
+      },
+      {
+        "minute": "2026-12-13T09:13",
+        "service": "checkout",
+        "count": 30,
+        "failures": 1,
+        "rate": 3.3333333333333335,
+        "p95": 171,
+        "state": "Below limit"
+      },
+      {
+        "minute": "2026-12-13T09:10",
+        "service": "checkout",
+        "count": 30,
+        "failures": 0,
+        "rate": 0,
+        "p95": 167,
+        "state": "Below limit"
+      },
+      {
+        "minute": "2026-12-13T09:11",
+        "service": "catalog",
+        "count": 30,
+        "failures": 0,
+        "rate": 0,
+        "p95": 169,
+        "state": "Below limit"
+      },
+      {
+        "minute": "2026-12-13T09:13",
+        "service": "catalog",
+        "count": 30,
+        "failures": 0,
+        "rate": 0,
+        "p95": 166,
+        "state": "Below limit"
+      }
+    ]
+  },
+  "alertsAt20Percent": 1,
+  "percentileCheck": {
+    "input": "1 to 20 milliseconds",
+    "zeroBasedFloorIndexValue": 20,
+    "nearestRankValue": 19
+  }
+}

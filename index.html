@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Window • Request review</title><link rel="stylesheet" href="style.css">
+<main>
+<header><div><span class="brand">▥ &nbsp; SIGNAL WINDOW</span><h1>Service health</h1></div>
+<div class="actions"><button id="reset">Try sample</button><button id="open">Open JSONL</button><input type="file" id="file" accept=".jsonl,.ndjson,.txt" hidden><button id="save">Export JSON ↓</button></div></header>
+<div class="filters"><strong id="source"></strong><div><label>5xx limit (%) <input id="rate" type="number" min="0.01" step="any" max="100" value="10"></label><label>Min. requests <input id="min" type="number" min="1" value="10"></label></div></div>
+<p id="error" role="alert"></p>
+<section id="results">
+<div id="summary"></div>
+<h2>One-minute windows <span>Sorted by error rate</span></h2>
+<div class="scroll"><table><thead><tr><th>Minute · UTC</th><th>Service</th><th>Requests</th><th>5xx</th><th>Error rate</th><th>p95 latency</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="note"></p></section>
+<footer>Local analysis &nbsp; / &nbsp; No uploads &nbsp; / &nbsp; Nearest-rank p95</footer></main>
+<script src="sample/example.js"></script><script src="engine.js"></script><script src="app.js"></script></html>
