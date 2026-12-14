@@ -1,18 +1,36 @@
 # Signal Window
 
-**[Open the live demo](https://0vas.github.io/signal-window/)** · The sample loads automatically. Change the 5xx limit from 10% to 20% to see two alerts become one. Files you open stay in your browser.
+**[Launch the live demo](https://0vas.github.io/signal-window/)** · **[View the 8-slide PDF](https://0vas.github.io/signal-window/docs/Signal_Window.pdf)** · [Download PDF](https://github.com/0vas/signal-window/raw/refs/heads/main/docs/Signal_Window.pdf) · [Download project ZIP](https://github.com/0vas/signal-window/archive/refs/heads/main.zip)
 
-A checkout service can fail 30% of requests in a minute while the overall error rate stays at 7.08%. Signal Window locates that minute in a local JSON Lines export. Review the result in a browser or turn the same data into a Markdown incident handoff from a terminal.
+**Oscar Andres Lobaton Salas** · Artificial Intelligence Practice · Final Exam Project · December 2026
 
-**Oscar Andres Lobaton Salas** · Artificial Intelligence Practice · Service reliability
+Across 240 requests, the sample log shows a 7.08% server error rate. In one minute, **30% of checkout requests failed**. Signal Window groups HTTP requests by service and minute so an engineer can spot incidents that the overall average hides.
 
-[Project presentation](docs/Signal_Window.pdf) · [Full browser screenshot](docs/result.png) · [Recorded example](docs/example-output.json)
+## Project guide
 
-## Try it in a minute
+| Resource | Where to find it | What to look for |
+| --- | --- | --- |
+| Live application | [GitHub Pages](https://0vas.github.io/signal-window/) | The dashboard opens with a synthetic incident already loaded. Files you select stay in your browser. |
+| Presentation | [docs/Signal_Window.pdf](docs/Signal_Window.pdf) | Slides 1–2 introduce the problem, 3–4 explain the architecture and alert rules, 5 covers Codex and debugging, and 6–8 show the results and automation. |
+| Browser screenshot | [docs/result.png](docs/result.png) | Compare the dashboard with the original run at a 10% error limit. |
+| Sample input | [sample/requests.jsonl](sample/requests.jsonl) | 240 valid requests and two malformed lines for testing the parser. |
+| Incident report | [docs/handoff.md](docs/handoff.md) | The two affected minutes, error counts, p95 latency and a suggested next check. |
+| Calculation details | [docs/example-output.json](docs/example-output.json) | Inspect the per-minute results, thresholds and rejected line numbers. |
+| Source code | [Browser UI](app.js) · [Analysis engine](engine.js) · [Command line](cli.js) | Both interfaces use the same rules to calculate alerts. |
+| Dependencies and tests | [package.json](package.json) · [Engine tests](test/engine.test.js) · [CLI tests](test/cli.test.js) | Run all 11 tests with Node.js 20 or later. No third-party packages are required. |
 
-1. Extract the project and open **index.html** in a current desktop browser. Keep the files together. The included sample loads automatically without a server, install, network connection or API key.
-2. At the default 10% limit and 10-request minimum, find the two checkout alerts. The worst minute is 09:12 UTC with nine failures in 30 requests and a p95 of 1,001 ms.
-3. Set the limit to 20. Only 09:12 remains in alert. **Try sample** restores the original controls. **Open JSONL** accepts another log. **Export JSON** downloads the full result, including rejected line numbers.
+## Try the demo in one minute
+
+1. Open [**0vas.github.io/signal-window**](https://0vas.github.io/signal-window/). The summary should show **240 valid requests, 17 server errors, 2 alert windows and 2 rejected lines**.
+2. Keep **Min. requests** at 10. Change **5xx limit (%)** from **10** to **20**. Only the 09:12 UTC alert remains because the earlier minute falls below the new limit.
+3. Select **Try sample** to reset the dashboard. Choose **Export JSON** to save the results as `windows.json`, or **Open JSONL** to analyze a local log.
+
+| Checkout minute (UTC) | 5xx / requests | Error rate | p95 latency | 10% limit | 20% limit |
+| --- | ---: | ---: | ---: | --- | --- |
+| 09:11 | 5 / 30 | 16.67% | 829 ms | Alert | Below limit |
+| 09:12 | 9 / 30 | 30.00% | 1,001 ms | Alert | Alert |
+
+**To run offline**, extract the [project ZIP](https://github.com/0vas/signal-window/archive/refs/heads/main.zip), keep the folder intact and open [index.html](index.html) in a desktop browser. The dashboard works without a server, API key or installation.
 
 ## Use it on call
 
@@ -62,7 +80,7 @@ The synthetic file includes 240 valid requests and two intentionally invalid lin
 
 ## How Codex was used
 
-Codex also implemented the terminal interface. The development brief called for the same rules in both interfaces, an explicit status for invalid input, and a handoff that omits raw request bodies. Four CLI tests cover Markdown, standard input, automation status and input limits. All 11 tests passed.
+Codex helped build the browser dashboard and the terminal interface. The development brief called for the same rules in both interfaces, an explicit status for invalid input, and a handoff that omits raw request bodies. Four CLI tests cover Markdown, standard input, automation status and input limits. All 11 tests passed.
 
 The following are summaries of the development prompts and how the results were checked.
 
@@ -73,6 +91,8 @@ The following are summaries of the development prompts and how the results were 
 | Compare nearest-rank p95 with a direct array lookup and test the exact threshold. | With values 1–20, using floor(0.95n) as an index returns 20. Rank 19 belongs at index 18. Use ceil(0.95n) − 1 and keep the 20-value regression test. |
 
 Codex generated code, examples and tests during development. At runtime the calculations are deterministic. Reproduce the percentile comparison with `node demo.js`. The tests cover malformed records, dates, service separation, error boundaries, minimum volume, p95 and the sample incident. The browser check changed the limit from 10% to 20% and confirmed two alerts became one.
+
+## Dashboard screenshot
 
 ![Signal Window with two checkout alerts](docs/result.png)
 
