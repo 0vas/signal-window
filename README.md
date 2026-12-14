@@ -1,5 +1,7 @@
 # Signal Window
 
+**[Open the live demo](https://0vas.github.io/signal-window/)** · The sample loads automatically. Change the 5xx limit from 10% to 20% to see two alerts become one. Files you open stay in your browser.
+
 A checkout service can fail 30% of requests in a minute while the overall error rate stays at 7.08%. Signal Window locates that minute in a local JSON Lines export. Review the result in a browser or turn the same data into a Markdown incident handoff from a terminal.
 
 **Oscar Andres Lobaton Salas** · Artificial Intelligence Practice · Service reliability
